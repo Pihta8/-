@@ -1,0 +1,229 @@
+:root {
+    --dark: #1a2634;
+    --green: #1e4d3b;
+    --red: #b03a2e;
+    --gold: #d4a017;
+    --cream: #fdf8ef;
+    --card: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--cream);
+    color: var(--dark);
+    line-height: 1.6;
+}
+
+/* Шапка */
+.hero {
+    background: linear-gradient(160deg, var(--green), var(--dark));
+    color: var(--cream);
+    text-align: center;
+    padding: 60px 20px 40px;
+}
+
+.hero h1 {
+    font-size: 2.4rem;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-style: italic;
+    opacity: 0.85;
+    margin-bottom: 28px;
+}
+
+.timer-box {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--gold);
+    border-radius: 14px;
+    padding: 16px 32px;
+}
+
+.timer-label {
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 6px;
+}
+
+.timer {
+    font-size: 1.8rem;
+    font-variant-numeric: tabular-nums;
+    font-weight: bold;
+}
+
+/* Фильтры */
+.filters {
+    margin-top: 28px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid var(--cream);
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.filter-btn.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--dark);
+    font-weight: bold;
+}
+
+/* Основной контент */
+main {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.category {
+    margin-bottom: 48px;
+}
+
+.category h2 {
+    color: var(--green);
+    font-size: 1.7rem;
+    border-bottom: 3px solid var(--gold);
+    display: inline-block;
+    padding-bottom: 6px;
+    margin-bottom: 24px;
+}
+
+.recipe {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 3px 14px rgba(26, 38, 52, 0.08);
+    border-left: 5px solid var(--red);
+}
+
+.recipe.hidden {
+    display: none;
+}
+
+.recipe h3 {
+    color: var(--red);
+    font-size: 1.35rem;
+    margin-bottom: 10px;
+}
+
+.meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: var(--green);
+    margin-bottom: 14px;
+    font-weight: bold;
+}
+
+.ingredients {
+    font-size: 0.95rem;
+    background: #f6efe2;
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.recipe ol {
+    padding-left: 22px;
+}
+
+.recipe ol li {
+    margin-bottom: 8px;
+}
+
+.tip {
+    margin-top: 14px;
+    background: #eaf4ee;
+    border-left: 4px solid var(--green);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+/* План готовки */
+.plan {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 30px 32px;
+    box-shadow: 0 3px 14px rgba(26, 38, 52, 0.08);
+    border-top: 5px solid var(--gold);
+}
+
+.plan-intro {
+    margin-bottom: 16px;
+}
+
+.plan-list {
+    list-style: none;
+    padding-left: 0;
+}
+
+.plan-list li {
+    padding: 10px 0 10px 34px;
+    position: relative;
+    border-bottom: 1px dashed #d8cbb4;
+}
+
+.plan-list li:last-child {
+    border-bottom: none;
+}
+
+.plan-list li::before {
+    content: '❄';
+    position: absolute;
+    left: 6px;
+    color: var(--gold);
+}
+
+/* Подвал */
+footer {
+    background: var(--dark);
+    color: var(--cream);
+    text-align: center;
+    padding: 26px 20px;
+    font-style: italic;
+}
+
+/* Адаптивность */
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 1.7rem;
+    }
+    .timer {
+        font-size: 1.4rem;
+    }
+    .recipe {
+        padding: 20px 18px;
+    }
+    .plan {
+        padding: 22px 18px;
+    }
+}
